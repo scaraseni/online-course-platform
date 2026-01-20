@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Learning Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  padding: 30px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg,#6a11cb,#2575fc);
+  min-height: 100vh;
+}
+
+h2 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.dashboard-container {
+  display: flex;
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.left, .right {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.left { flex: 2; }
+.right { flex: 1; }
+
+.course-card {
+  background: #f9f9ff;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.course-card h3 {
+  margin: 0 0 8px;
+  color: #3b1d6e;
+}
+
+.course-card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.progress-bar {
+  background: #e0e0e0;
+  border-radius: 10px;
+  height: 8px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg,#6a11cb,#2575fc);
+  height: 100%;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.viewBtn {
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  color: #fff;
+}
+
+.viewBtn:hover { opacity: 0.9; }
+
+.removeBtn {
+  background: #e63946;
+  color: #fff;
+}
+
+.removeBtn:hover { opacity: 0.9; }
+
+.right h3 {
+  margin-bottom: 15px;
+  color: #3b1d6e;
+}
+
+.right p {
+  font-size: 14px;
+  color: #444;
+  margin: 6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🚀 Your Learning Dashboard</h2>
+
+<div class="dashboard-container">
+
+  <!-- COURSES -->
+  <div class="left" id="coursesContainer"></div>
+
+  <!-- USER INFO -->
+  <div class="right">
+    <h3>👤 Your Profile</h3>
+    <p><strong>First Name:</strong> <span id="firstName"></span></p>
+    <p><strong>Last Name:</strong> <span id="lastName"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <hr>
+    <p><strong>Total Courses:</strong> <span id="totalCourses"></span></p>
+    <p><strong>Total Spent:</strong> $<span id="totalSpent"></span></p>
+  </div>
+
+</div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+
+<script>
+// LOAD LOGGED USER (REAL ONE)
+async function loadUser() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    location.href = "../index.html";
+    return;
+  }
+
+  email.textContent = user.email;
+  firstName.textContent = user.user_metadata?.first_name || "";
+  lastName.textContent = user.user_metadata?.last_name || "";
+}
+loadUser();
+
+// COURSES (demo/local for now)
+let courses = JSON.parse(localStorage.getItem("purchasedCourses") || "[]");
+
+// RENDER COURSES
+const container = document.getElementById("coursesContainer");
+
+function renderCourses() {
+  container.innerHTML = "";
+
+  courses.forEach((course, idx) => {
+    const monthly = (course.price / course.months).toFixed(2);
+    const paid = (monthly * course.monthsPaid).toFixed(2);
+    const remaining = (course.price - paid).toFixed(2);
+
+    const card = document.createElement("div");
+    card.className = "course-card";
+    card.innerHTML = `
+      <h3>${course.title}</h3>
+      <p>Price: $${course.price}</p>
+      <p>Installment: ${course.months} months</p>
+      <p>Paid: $${paid} | Remaining: $${remaining}</p>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:${course.progress}%"></div>
+      </div>
+      <p>Progress: ${course.progress}%</p>
+      <button class="viewBtn">View Course</button>
+      <button class="removeBtn">Unenroll</button>
+    `;
+
+    card.querySelector(".viewBtn").onclick = () => {
+      localStorage.setItem("selectedCourse", JSON.stringify(course));
+      location.href = "course_details.html";
+    };
+
+    card.querySelector(".removeBtn").onclick = () => {
+      if (confirm("Unenroll from this course?")) {
+        courses.splice(idx, 1);
+        localStorage.setItem("purchasedCourses", JSON.stringify(courses));
+        renderCourses();
+        renderStats();
+      }
+    };
+
+    container.appendChild(card);
+  });
+}
+
+function renderStats() {
+  totalCourses.textContent = courses.length;
+  totalSpent.textContent = courses.reduce((s,c)=>s + c.price,0).toFixed(2);
+}
+
+renderCourses();
+renderStats();
+</script>
+
+</body>
+</html>

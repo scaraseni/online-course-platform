@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OCP SB – Course Details</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="course-details-wrapper">
+
+    <!-- LEFT COLUMN -->
+    <div class="box course-left">
+
+      <h1 id="course-title"></h1>
+      <p class="rating" id="course-rating"></p>
+
+      <img id="course-image" class="details-image">
+
+      <div class="section">
+        <h3>What you'll learn</h3>
+        <ul id="course-learn"></ul>
+      </div>
+
+      <div class="section">
+        <h3>Requirements</h3>
+        <ul id="course-requirements"></ul>
+      </div>
+
+      <div class="section">
+        <h3>Description</h3>
+        <p id="course-description"></p>
+      </div>
+
+      <div class="section">
+        <h3>Course Plan</h3>
+        <pre id="course-plan"></pre>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="box course-right">
+
+      <h3>Price</h3>
+      <div class="price" id="course-price"></div>
+
+      <div class="section">
+        <h4>Installment options</h4>
+        <p>3 months — $<span id="installment3"></span> / month</p>
+        <p>6 months — $<span id="installment6"></span> / month</p>
+      </div>
+
+      <div class="section">
+        <h4>This course includes:</h4>
+        <ul id="course-includes"></ul>
+      </div>
+
+      <button id="payBtn">Enroll Now</button>
+
+      <div class="switch">
+        <a href="courses.html">← Back to courses</a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+const coursesData = {
+  "Web Design Basics": {
+    learn: [
+      "Build responsive websites from scratch",
+      "Understand HTML, CSS, layouts",
+      "Create real-world web projects",
+      "Prepare a web portfolio"
+    ],
+    requirements: [
+      "Basic computer skills",
+      "Internet access",
+      "Willingness to learn"
+    ],
+    description: "Learn modern web design fundamentals including responsive layouts, typography, and colors.",
+    rating: "⭐ 4.9 (1,245 ratings)",
+    includes: [
+      "10 weeks of lessons",
+      "Certificate of completion",
+      "Mobile & desktop access",
+      "Downloadable assets",
+      "Projects",
+      "Lifetime access",
+      "Community support",
+      "Updated content",
+      "Quizzes",
+      "Expert tips"
+    ]
+  },
+
+  "UI/UX Fundamentals": {
+    learn: [
+      "User experience principles",
+      "Wireframes & prototypes",
+      "Design intuitive interfaces",
+      "Improve user flows"
+    ],
+    requirements: [
+      "Basic design knowledge",
+      "Computer with internet"
+    ],
+    description: "Learn how to design user-friendly digital interfaces and improve user experience.",
+    rating: "⭐ 4.9 (1,030 ratings)",
+    includes: [
+      "UX/UI lessons",
+      "Prototyping tools",
+      "Certificate",
+      "Mobile access",
+      "Case studies",
+      "UI kits",
+      "Community",
+      "Quizzes",
+      "Projects",
+      "Updates"
+    ]
+  },
+
+  "Graphic Design": {
+    learn: [
+      "Typography & color theory",
+      "Photoshop & Illustrator",
+      "Brand materials",
+      "Design portfolio"
+    ],
+    requirements: [
+      "Adobe software",
+      "Creative mindset"
+    ],
+    description: "Master graphic design tools and principles to create professional visuals.",
+    rating: "⭐ 4.9 (980 ratings)",
+    includes: [
+      "Design lessons",
+      "Templates",
+      "Certificate",
+      "Projects",
+      "Portfolio help",
+      "Community",
+      "Exercises",
+      "Resources",
+      "Updates",
+      "Expert tips"
+    ]
+  },
+
+  "Frontend HTML & CSS": {
+    learn: [
+      "HTML structure",
+      "CSS layouts",
+      "Flexbox & Grid",
+      "Responsive design"
+    ],
+    requirements: [
+      "Basic computer skills"
+    ],
+    description: "Build modern front-end websites using HTML and CSS.",
+    rating: "⭐ 4.9 (1,150 ratings)",
+    includes: [
+      "Hands-on projects",
+      "Certificate",
+      "Responsive layouts",
+      "Mobile access",
+      "Quizzes",
+      "Portfolio projects",
+      "Instructor tips",
+      "Community",
+      "Updates",
+      "Templates"
+    ]
+  },
+
+  "JavaScript for Beginners": {
+    learn: [
+      "JavaScript basics",
+      "DOM manipulation",
+      "Events",
+      "Interactive projects"
+    ],
+    requirements: [
+      "Basic HTML/CSS"
+    ],
+    description: "Learn JavaScript from scratch and make websites interactive.",
+    rating: "⭐ 4.9 (1,320 ratings)",
+    includes: [
+      "JS lessons",
+      "Mini projects",
+      "Certificate",
+      "Exercises",
+      "Community",
+      "Mobile access",
+      "Quizzes",
+      "Examples",
+      "Updates",
+      "Expert tips"
+    ]
+  },
+
+  "React Essentials": {
+    learn: [
+      "React components",
+      "Props & state",
+      "Hooks",
+      "Build React apps"
+    ],
+    requirements: [
+      "JavaScript knowledge"
+    ],
+    description: "Learn React and build modern web applications.",
+    rating: "⭐ 4.9 (1,210 ratings)",
+    includes: [
+      "React projects",
+      "Certificate",
+      "Hooks practice",
+      "Community",
+      "Exercises",
+      "Mobile access",
+      "Examples",
+      "Quizzes",
+      "Updates",
+      "Tips"
+    ]
+  },
+
+  "Digital Marketing": {
+    learn: [
+      "SEO",
+      "Social media",
+      "Email marketing",
+      "Analytics"
+    ],
+    requirements: [
+      "Internet access"
+    ],
+    description: "Grow businesses online using digital marketing strategies.",
+    rating: "⭐ 4.9 (1,050 ratings)",
+    includes: [
+      "Marketing lessons",
+      "Templates",
+      "Certificate",
+      "Projects",
+      "Community",
+      "Quizzes",
+      "Case studies",
+      "Mobile access",
+      "Updates",
+      "Resources"
+    ]
+  },
+
+  "Brand Identity": {
+    learn: [
+      "Logo design",
+      "Brand systems",
+      "Typography",
+      "Brand guidelines"
+    ],
+    requirements: [
+      "Design basics"
+    ],
+    description: "Create professional brand identities.",
+    rating: "⭐ 4.9 (940 ratings)",
+    includes: [
+      "Brand projects",
+      "Templates",
+      "Certificate",
+      "Portfolio help",
+      "Community",
+      "Exercises",
+      "Updates",
+      "Mobile access",
+      "Tips",
+      "Resources"
+    ]
+  },
+
+  "Design Portfolio": {
+    learn: [
+      "Case studies",
+      "Portfolio layout",
+      "Personal branding",
+      "Publishing online"
+    ],
+    requirements: [
+      "Design experience"
+    ],
+    description: "Build a strong design portfolio.",
+    rating: "⭐ 4.9 (880 ratings)",
+    includes: [
+      "Portfolio lessons",
+      "Templates",
+      "Certificate",
+      "Community",
+      "Feedback",
+      "Exercises",
+      "Updates",
+      "Mobile access",
+      "Tips",
+      "Resources"
+    ]
+  }
+};
+
+const course = JSON.parse(localStorage.getItem("selectedCourse"));
+if (!course) window.location.href = "courses.html";
+
+document.getElementById("course-title").textContent = course.title;
+document.getElementById("course-image").src = "../images/" + course.image;
+
+const details = coursesData[course.title];
+
+document.getElementById("course-rating").textContent = details.rating;
+document.getElementById("course-learn").innerHTML = details.learn.map(i => `<li>${i}</li>`).join("");
+document.getElementById("course-requirements").innerHTML = details.requirements.map(i => `<li>${i}</li>`).join("");
+document.getElementById("course-description").textContent = details.description;
+document.getElementById("course-plan").textContent = course.plan || "Plan not available";
+
+document.getElementById("course-price").textContent = "$" + course.price;
+document.getElementById("installment3").textContent = (course.price / 3).toFixed(2);
+document.getElementById("installment6").textContent = (course.price / 6).toFixed(2);
+document.getElementById("course-includes").innerHTML = details.includes.map(i => `<li>${i}</li>`).join("");
+
+document.getElementById("payBtn").onclick = () => {
+  window.location.href = "payment.html";
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OCP SB – Secure Checkout</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #6a11cb, #2575fc);
+  padding: 40px;
+}
+
+/* ===== TITLE ===== */
+.page-title {
+  text-align: center;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+/* ===== LAYOUT ===== */
+.checkout {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  gap: 30px;
+}
+
+/* ===== BOX ===== */
+.box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  flex: 1;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.box img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+/* ===== CARD PREVIEW ===== */
+.card {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  border-radius: 18px;
+  color: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.card-number {
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin-top: 40px;
+}
+
+.card-name, .card-exp {
+  position: absolute;
+  bottom: 20px;
+  font-size: 14px;
+}
+
+.card-name { left: 20px; }
+.card-exp { right: 20px; }
+
+/* ===== FORM ===== */
+input, select, button {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+button {
+  background: #6a11cb;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #4e0fa8;
+}
+
+/* ===== NOTIFICATION ===== */
+#paymentNotification {
+  display:none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #d4edda;
+  color: #155724;
+  padding: 20px;
+  border-radius: 14px;
+  width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+#paymentNotification button {
+  background: #155724;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2 class="page-title">
+  🚀 One Step Away From Your New Skills
+</h2>
+
+<div class="checkout">
+
+  <div class="box">
+    <img id="courseImage">
+    <h3 id="courseTitle"></h3>
+    <p>Price: $<span id="coursePrice"></span></p>
+
+    <select id="installment">
+      <option value="1">Full payment</option>
+      <option value="3">3 months</option>
+      <option value="6">6 months</option>
+    </select>
+
+    <p>Monthly: $<span id="monthly"></span></p>
+  </div>
+
+  <div class="box">
+    <div class="card">
+      <div class="card-number" id="cardPreview">#### #### #### ####</div>
+      <div class="card-name" id="namePreview">CARD HOLDER</div>
+      <div class="card-exp" id="expPreview">MM/YY</div>
+    </div>
+
+    <input id="cardName" placeholder="Cardholder Name">
+    <input id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+    <input id="cardExp" placeholder="MM/YY" maxlength="5">
+    <input id="cardCVC" placeholder="CVC" maxlength="3">
+
+    <p style="font-size:13px;color:#777">
+      🔒 Demo payment only. No real card is charged.
+    </p>
+
+    <button id="payBtn">Complete Enrollment</button>
+  </div>
+</div>
+
+<div id="paymentNotification">
+  <p id="noteText"></p>
+  <button onclick="location.href='dashboard.html'">Go to My Courses</button>
+</div>
+
+<!-- ✅ SUPABASE -->
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const supabase = createClient(
+  "https://bdtwnrlvmdlcbyovvfed.supabase.co",
+  "sb_publishable_G9rBbFBuyYZ3mPbYpVoM7A_ECo-MDQQ"
+);
+
+// LOAD COURSE
+const course = JSON.parse(localStorage.getItem("selectedCourse"));
+if (!course) location.href = "index.html";
+
+courseTitle.textContent = course.title;
+coursePrice.textContent = course.price;
+courseImage.src = "../images/" + course.image;
+
+const price = Number(course.price);
+
+function calc() {
+  monthly.textContent = (price / installment.value).toFixed(2);
+}
+installment.onchange = calc;
+calc();
+
+// CARD PREVIEW
+cardNumber.oninput = e => {
+  let v = e.target.value.replace(/\D/g,"").slice(0,16);
+  v = v.replace(/(.{4})/g,"$1 ").trim();
+  e.target.value = v;
+  cardPreview.textContent = v || "#### #### #### ####";
+};
+
+cardName.oninput = e =>
+  namePreview.textContent = e.target.value || "CARD HOLDER";
+
+cardExp.oninput = e =>
+  expPreview.textContent = e.target.value || "MM/YY";
+
+// PAY + SAVE
+payBtn.onclick = async () => {
+
+  if (
+    cardNumber.value.replace(/\s/g,"").length !== 16 ||
+    cardCVC.value.length !== 3 ||
+    cardName.value === ""
+  ) {
+    alert("Enter valid demo card data");
+    return;
+  }
+
+  const { error } = await supabase
+    .from("user_courses")
+    .insert([{
+      course_title: course.title,
+      price: price,
+      installment: Number(installment.value),
+      months_paid: 1,
+      progress: 0
+    }]);
+
+  if (error) {
+    alert("DB ERROR: " + error.message);
+    return;
+  }
+
+  noteText.textContent =
+    `✅ Payment successful! "${course.title}" added to your account.`;
+  paymentNotification.style.display = "block";
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #6a11cb, #2575fc);
+  color: #333;
+}
+
+/* ===== CENTER LAYOUT ===== */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== CARD ===== */
+.auth-card {
+  background: #fff;
+  width: 420px;
+  padding: 50px 60px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ===== HEADINGS ===== */
+.auth-card h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* ===== INPUTS ===== */
+.auth-card input,
+input,
+select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  width: 100%;
+  padding: 14px;
+  background: #6a11cb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: 'Poppins', sans-serif;
+}
+
+button:hover {
+  background: #4e0fa8;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ===== LINKS ===== */
+.switch {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #6a11cb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ===== COURSES GRID ===== */
+.courses-container {
+  padding: 50px;
+}
+
+.courses-title {
+  text-align: center;
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.course-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+}
+
+.course-card.selected {
+  border: 2px solid #6a11cb;
+}
+
+/* ===== COURSE IMAGE ===== */
+.course-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* ===== TEXT ===== */
+.course-card h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.course-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ===== PAYMENT / BOX ===== */
+.box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ===== SUCCESS POPUP ===== */
+#paymentNotification {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #d4edda;
+  color: #155724;
+  padding: 20px;
+  border-radius: 14px;
+  width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== COURSES PAGE HEADER ===== */
+
+.courses-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.courses-title {
+  display: inline-block;
+  padding: 18px 42px;
+
+  font-size: 32px;
+  font-weight: 600;
+  color: #fff;
+
+  border-radius: 22px;
+  border: 2px solid rgba(255,255,255,0.25);
+
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* немного опускаем сетку */
+.courses-grid {
+  margin-top: 10px;
+}
+
+/* ===== COURSE DETAILS LAYOUT ===== */
+.course-details-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+  padding: 40px;
+}
+
+/* LEFT */
+.course-left h1 {
+  margin-bottom: 5px;
+}
+
+.details-image {
+  width: 100%;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
+.rating {
+  color: #f4b400;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* RIGHT */
+.course-right {
+  position: sticky;
+  top: 40px;
+  height: fit-content;
+}
+
+.price-title {
+  font-size: 16px;
+  color: #666;
+}
+
+.price {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 10px 0 20px;
+}
+
+/* TEXT BLOCKS */
+.section {
+  margin-bottom: 20px;
+}
+
+.section h3,
+.section h4 {
+  margin-bottom: 10px;
+}
+
+.section ul {
+  padding-left: 18px;
+}
+
+.section li {
+  margin-bottom: 6px;
+}
+
+
+/* === COURSE DETAILS LAYOUT (2 COLUMNS LIKE UDEMY) === */
+
+.course-details-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* LEFT / RIGHT */
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* LEFT COLUMN */
+.course-left {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.details-image {
+  width: 100%;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+.section h3 {
+  margin-bottom: 10px;
+}
+
+/* RIGHT COLUMN */
+.course-right {
+  position: sticky;
+  top: 30px;
+}
+
+.course-right .price {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.course-right button {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.course-right button:hover {
+  background: #584fd6;
+}
+
+.course-right ul {
+  padding-left: 20px;
+}
+
+.course-right .switch {
+  margin-top: 20px;
+  text-align: center;
+}
+

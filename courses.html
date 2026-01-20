@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OCP SB – Courses</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="courses-wrapper">
+
+    <h1 class="page-title">Explore Your Next Skill 🚀</h1>
+    <p class="page-subtitle">Choose a course and start learning today</p>
+
+    <div id="courses-container" class="courses-grid grid-spacing"></div>
+
+  </div>
+</div>
+
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+
+<script>
+async function loadCourses() {
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .select("*");
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  const container = document.getElementById("courses-container");
+  container.innerHTML = "";
+
+  data.forEach(course => {
+    const card = document.createElement("div");
+    card.className = "course-card";
+    card.innerHTML = `
+      <img src="../images/${course.image}" class="course-image">
+      <h3>${course.title}</h3>
+      <p class="price">$${course.price}</p>
+    `;
+
+    card.onclick = () => {
+      localStorage.setItem("selectedCourse", JSON.stringify(course));
+      window.location.href = "course_details.html";
+    };
+
+    container.appendChild(card);
+  });
+}
+
+loadCourses();
+</script>
+
+</body>
+</html>
